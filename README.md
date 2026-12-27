@@ -45,6 +45,10 @@ It copies the file in, and takes the version, size, SHA-256 and licence agreemen
 so the pages always match it. The words of the guide and the privacy page are in
 `docs/bridge/index.html` and `docs/privacy/index.html`.
 
+**Change the email address.** It is `EMAIL` in `data.js`, and is written out in `docs/index.html`,
+`docs/bridge/index.html` and `docs/privacy/index.html`. Then run `set-bridge.ps1` again with the
+current package, which puts it on the licence page.
+
 ## Publish
 
 GitHub Pages serves the `docs` folder of the `main` branch. Commit, push, and the site changes a

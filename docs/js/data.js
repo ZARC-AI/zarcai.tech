@@ -95,4 +95,4 @@ export const TOOLS = [
   { name: 'ZARC Studio', note: 'Generative image tools inside Rhino and Grasshopper, so a view becomes a render without leaving the model.', status: 'In development', mail: 'ZARC Studio' },
   { name: 'Still to motion', note: 'Finished renders turned into short films with Veo.', status: 'In development', mail: 'Still to motion' }
 ];
-export const EMAIL = 'zeeee.a.r.c@gmail.com';
+export const EMAIL = 'info@zarcai.tech';

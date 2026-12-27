@@ -88,6 +88,14 @@ function ConvertTo-Inline([string]$Text) {
     [regex]::Replace($t, '`([^`]+)`', '<code>$1</code>')
 }
 $html = New-Object Collections.Generic.List[string]
+
+# The site shows one address, EMAIL in data.js. A package from before a change of address still
+# names the earlier one, so the page gives the current one and says so.
+$email = [regex]::Match([IO.File]::ReadAllText((Join-Path $site 'js/data.js')), "EMAIL = '([^']+)'").Groups[1].Value
+$inPackage = [regex]::Match($agreement, '(?s)\n## \d+\. Contact\b.*?\*\*([^*\s]+@[^*\s]+)\*\*').Groups[1].Value
+$moved = $email -and $inPackage -and $email -ne $inPackage
+if ($moved) { $agreement = $agreement.Replace("**$inPackage**", "**$email**") }
+
 foreach ($block in ($agreement -replace "`r`n", "`n").Trim() -split "\n\s*\n") {
     $b = $block.Trim("`n")
     if ($b -match '^# (.+)$') { $html.Add("<h1>$(ConvertTo-Inline ($Matches[1] -replace '^ZARC AI Bridge \S+ ', ''))</h1>") }
@@ -105,6 +113,7 @@ foreach ($block in ($agreement -replace "`r`n", "`n").Trim() -split "\n\s*\n") {
         if ($items) { $html.Add("<ul>`n" + (($items | ForEach-Object { "<li>$(ConvertTo-Inline $_)</li>" }) -join "`n") + "`n</ul>") }
     }
 }
+if ($moved) { $html.Add("<p class=`"fine`">The copy inside version $version gives an earlier email address, which still works.</p>") }
 $page = Join-Path $site 'licence/index.html'
 $text = [IO.File]::ReadAllText($page)
 $mark = [regex]'(?s)(<!-- agreement -->\n).*?(<!-- /agreement -->)'

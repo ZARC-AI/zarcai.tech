@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZARC AI Bridge: download and install</title>
+<meta name="description" content="Download ZARC AI Bridge for Windows and connect Claude to Revit, Rhino, Grasshopper, AutoCAD, SketchUp and Navisworks. Free, no licence key.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0B0B0B">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://zarcai.tech/bridge/">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZARC AI">
+<meta property="og:title" content="ZARC AI Bridge">
+<meta property="og:description" content="Connect Claude to Revit, Rhino, Grasshopper, AutoCAD, SketchUp and Navisworks. Free download for Windows.">
+<meta property="og:url" content="https://zarcai.tech/bridge/">
+<meta property="og:image" content="https://zarcai.tech/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/ZARCDatum-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/HankenGrotesk-100-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#install">Skip to the install steps</a>
+<header class="bar on">
+  <a class="brand" href="../" aria-label="ZARC AI, home"><img src="../img/lockup.svg" width="140" height="40" alt=""></a>
+  <nav class="links" aria-label="Main"><a href="../#work">Work</a><a href="../#films">Films</a><a href="../#tools">Tools</a><a href="../#studio">Studio</a><a href="../#contact">Contact</a></nav>
+  <a class="menu-btn" href="../">Home</a>
+</header>
+
+<main>
+  <section class="g-top" id="download" aria-labelledby="g-h">
+    <div>
+      <h1 id="g-h">ZARC AI Bridge</h1>
+      <p class="lead">Connects Claude to Revit, Rhino, Grasshopper, AutoCAD, SketchUp and Navisworks on your PC. One file installs it for all of them. Free, no licence key.</p>
+      <div class="sheet">
+        <dl>
+          <dt>Version</dt><dd data-bridge="version">0.2.0</dd>
+          <dt>File</dt><dd data-bridge="file">ZARC-AI-Bridge-0.2.0.mcpb</dd>
+          <dt>Size</dt><dd data-bridge="size">46.6 MB</dd>
+          <dt>SHA-256</dt><dd data-bridge="sha">93c616e783304070675678df72785d2fbaa1b73c9c0a72d2d505b719deaefb86</dd>
+        </dl>
+        <a class="btn solid" data-bridge="url" href="../download/ZARC-AI-Bridge-0.2.0.mcpb" download>Download for Windows</a>
+      </div>
+      <p class="fine">By installing it you accept the <a href="../licence/">licence agreement</a>. <span class="only-coarse">It runs on Windows, so open this page on your PC.</span></p>
+    </div>
+    <figure class="g-art" role="img" aria-label="The Bridge drawn as points: one core, wired to Revit, Rhino, Grasshopper, AutoCAD, SketchUp and Navisworks">
+      <img src="../img/core.webp" width="1200" height="1200" alt="">
+      <span>Revit</span><span>Rhino</span><span>Grasshopper</span><span>AutoCAD</span><span>SketchUp</span><span>Navisworks</span>
+    </figure>
+  </section>
+
+  <div class="guide">
+    <nav class="toc" aria-label="On this page">
+      <a href="#need">What you need</a><a href="#install">Install</a><a href="#prompts">Security prompts</a><a href="#ask">Ask it something</a><a href="#safe">Before it changes a model</a><a href="#code">Claude Code</a><a href="#it">For IT</a><a href="#help">Help</a><a href="#remove">Remove it</a>
+    </nav>
+    <div class="page">
+      <section id="need">
+        <h2>What you need</h2>
+        <p>Windows 10 or 11, 64-bit, with <a href="https://claude.com/download" rel="noopener">Claude Desktop</a>, and at least one of these:</p>
+        <table>
+          <thead><tr><th scope="col">Application</th><th scope="col">Versions</th></tr></thead>
+          <tbody>
+            <tr><td>Autodesk Revit</td><td>2025, 2026, 2027</td></tr>
+            <tr><td>Rhino, with Grasshopper</td><td>8</td></tr>
+            <tr><td>AutoCAD, and products built on it</td><td>2027</td></tr>
+            <tr><td>SketchUp</td><td>2024 and later, tested in 2026</td></tr>
+            <tr><td>Navisworks Manage or Simulate</td><td>2027</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="install">
+        <h2>Install</h2>
+        <ol class="go">
+          <li><b>Open the file in Claude Desktop</b><span>In Settings, find Extensions. In recent versions it is under Desktop app, with a Manage button. Choose Advanced settings, then Install Extension…, and pick the file you downloaded.</span></li>
+          <li><b>Give it a moment</b><span>The Bridge finds which of the applications are on this PC and installs its plug-in for each. No administrator rights are needed.</span></li>
+          <li><b>Restart your design application</b><span>Applications load plug-ins only when they start.</span></li>
+          <li><b>Ask Claude</b><span>“What can ZARC AI work with on this PC?” It answers with each application and whether it is ready.</span></li>
+        </ol>
+      </section>
+
+      <section id="prompts">
+        <h2>Security prompts</h2>
+        <p>The Bridge is not code-signed yet, so some applications ask before they load its plug-in. Say yes only if you downloaded the file from this page.</p>
+        <table>
+          <thead><tr><th scope="col">Application</th><th scope="col">What you see</th></tr></thead>
+          <tbody>
+            <tr><td>Revit</td><td>“Security – Unsigned Add-In”, once. Choose Always Load.</td></tr>
+            <tr><td>AutoCAD</td><td>“Security – Unsigned Executable File”, after each update. Choose Always Load.</td></tr>
+            <tr><td>SketchUp</td><td>No prompt, but it will not load the extension if its Loading Policy is Identified Extensions Only. The policy is in Extensions, Extension Manager, under the gear.</td></tr>
+            <tr><td>Rhino, Navisworks</td><td>No prompt.</td></tr>
+          </tbody>
+        </table>
+        <p>To check your copy, compare its SHA-256 with the one at the top of this page:</p>
+        <pre><code data-bridge="hash-command">Get-FileHash "$HOME\Downloads\ZARC-AI-Bridge-0.2.0.mcpb"</code></pre>
+      </section>
+
+      <section id="ask">
+        <h2>Ask it something</h2>
+        <p>Open a model or drawing first, then ask in plain words.</p>
+        <ul class="say">
+          <li><span>Revit</span><q>Find every door narrower than 900 mm.</q></li>
+          <li><span>Rhino</span><q>Make me an aperture facade, 48 by 28 metres.</q></li>
+          <li><span>Grasshopper</span><q>Rebuild that facade as a definition I can edit.</q></li>
+          <li><span>AutoCAD</span><q>Move that wall by 600 and measure the rooms again.</q></li>
+          <li><span>SketchUp</span><q>Place the furniture from this schedule in the lounge.</q></li>
+          <li><span>Navisworks</span><q>Group the clashes on level 3 and show me the worst.</q></li>
+        </ul>
+        <p>Six longer procedures are built in, for facades, Grasshopper definitions, floor plans, interiors, clash coordination and a Building Regulations screen. Ask Claude which ZARC AI skills it has. The regulations screen is a first pass whose limits are still under review: check every figure against the current Approved Documents.</p>
+      </section>
+
+      <section id="safe">
+        <h2>Before it changes a model</h2>
+        <ul>
+          <li>Ask for a dry run. A script runs once, reports what it would change, and is rolled back. Rhino and AutoCAD commands have no dry run.</li>
+          <li>Every scripted change is one undo step, named ZARC AI and what it did.</li>
+          <li>Claude does not save your file unless you ask it to.</li>
+          <li>Claude can be wrong. Look at the result before you keep it, and work on a copy of any model that matters.</li>
+          <li>To make the Bridge read-only, open the extension’s settings in Claude Desktop and turn off Allow scripts and commands.</li>
+        </ul>
+        <p>The Bridge sends nothing to us. What Claude reads from your model, such as names, measurements and pictures of the view, goes to Anthropic under your own Claude account. Check that your client’s terms allow that. More in <a href="../privacy/">Privacy</a>.</p>
+      </section>
+
+      <section id="code">
+        <h2>Claude Code</h2>
+        <p>The file is a zip archive with the server inside. Unpack it into a folder you will keep, then register the server. In PowerShell:</p>
+        <pre><code data-bridge="code-commands">$folder = "$env:LOCALAPPDATA\Programs\ZARC AI Bridge"
+New-Item -ItemType Directory -Force $folder
+tar -xf "$HOME\Downloads\ZARC-AI-Bridge-0.2.0.mcpb" -C $folder
+claude mcp add --scope user zarc-ai-bridge "$folder\server\zarc-ai-bridge-one.exe"</code></pre>
+        <p>Restart Claude Code, then your design application.</p>
+      </section>
+
+      <section id="it">
+        <h2>For IT</h2>
+        <p>One helper program, started and stopped by Claude, and one plug-in inside each application. It installs per user, with no service, no driver and no startup entry. It opens no network port and has no telemetry and no update check.</p>
+        <div class="scroll"><table>
+          <thead><tr><th scope="col">Application</th><th scope="col">Where the plug-in goes</th></tr></thead>
+          <tbody>
+            <tr><td>Revit</td><td><code>%APPDATA%\<wbr>Autodesk\<wbr>Revit\<wbr>Addins\<wbr>&lt;version&gt;\<wbr>ZarcAiBridge</code></td></tr>
+            <tr><td>Rhino</td><td><code>%APPDATA%\<wbr>McNeel\<wbr>Rhinoceros\<wbr>packages\<wbr>8.0\<wbr>ZarcAiBridge</code></td></tr>
+            <tr><td>AutoCAD</td><td><code>%APPDATA%\<wbr>Autodesk\<wbr>ApplicationPlugins\<wbr>ZarcAiBridge.bundle</code></td></tr>
+            <tr><td>Navisworks</td><td><code>%APPDATA%\<wbr>Autodesk\<wbr>ApplicationPlugins\<wbr>ZarcAiBridgeNavisworks.bundle</code></td></tr>
+            <tr><td>SketchUp</td><td><code>%APPDATA%\<wbr>SketchUp\<wbr>SketchUp 20xx\<wbr>SketchUp\<wbr>Plugins\<wbr>zarc_ai_bridge</code></td></tr>
+          </tbody>
+        </table></div>
+        <p>Scripts run inside the application with the user’s own rights, and there is no sandbox. To control that on every PC, set these values under <code>HKLM\SOFTWARE\Policies\ZARC AI\Bridge</code>. The plug-ins read them on every request.</p>
+        <table>
+          <thead><tr><th scope="col">DWORD</th><th scope="col">Effect</th></tr></thead>
+          <tbody>
+            <tr><td><code>AllowScripts</code> = 0</td><td>Refuses every script and command. Queries and pictures keep working.</td></tr>
+            <tr><td><code>ReadOnly</code> = 1</td><td>Allows dry runs, refuses anything that would keep a change.</td></tr>
+            <tr><td><code>AllowRemote</code> = 0</td><td>Forbids ZARC AI Remote, a hosted service that is not open yet.</td></tr>
+          </tbody>
+        </table>
+        <p>The full security notes are in the package, as <code>SECURITY.md</code>.</p>
+      </section>
+
+      <section id="help">
+        <h2>Help</h2>
+        <h3>The tools do not appear</h3>
+        <p>Check that the extension is on in Claude Desktop, then start a new chat and ask Claude to call <code>zarc_status</code>. If your organisation manages Claude Desktop, it may block extensions.</p>
+        <h3>Claude cannot reach the application</h3>
+        <p>Is it running, with a project or drawing open? Was it restarted after you installed the Bridge? If the plug-in still does not load, look at <a href="#prompts">Security prompts</a>.</p>
+        <h3>Calls time out</h3>
+        <p>The application is usually busy, or showing a dialog that waits for an answer. Close the dialog and ask again.</p>
+        <h3>Still stuck</h3>
+        <p>Write to <a href="mailto:zeeee.a.r.c@gmail.com?subject=ZARC%20AI%20Bridge">zeeee.a.r.c@gmail.com</a> with the version, the application and what Claude said. Each plug-in keeps a <code>bridge.log</code> in a folder starting with <code>ZarcAiBridge</code> in <code>%LOCALAPPDATA%</code>. It contains the scripts that were run, so read it before you send it.</p>
+      </section>
+
+      <section id="remove">
+        <h2>Remove it</h2>
+        <p>Remove the extension in Claude Desktop. The plug-ins stay in your applications until you remove them too. Close each application first.</p>
+        <ul>
+          <li>Revit: delete <code>ZarcAiBridge.addin</code> and the folder <code>ZarcAiBridge</code> from the Addins folder above.</li>
+          <li>Rhino: run <code>PackageManager</code>, find ZarcAiBridge under Installed, and uninstall it.</li>
+          <li>AutoCAD and Navisworks: delete the two <code>.bundle</code> folders above.</li>
+          <li>SketchUp: in Extensions, Extension Manager, uninstall ZARC AI Bridge.</li>
+        </ul>
+        <p>Logs and settings are in the folders whose names start with <code>ZarcAiBridge</code> in <code>%LOCALAPPDATA%</code>.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <img src="../img/wordmark.svg" width="190" height="28" alt="ZARC AI" loading="lazy">
+  <nav aria-label="Footer"><a href="../">Home</a><a href="../privacy/">Privacy</a><a href="../licence/">Bridge licence</a></nav>
+  <p>ZARC AI Bridge is an independent product, not made or endorsed by Anthropic, Autodesk, Robert McNeel &amp; Associates or Trimble. Their product names are their trademarks.</p>
+  <p>© 2026 ZARC AI</p>
+</footer>
+</body>
+</html>

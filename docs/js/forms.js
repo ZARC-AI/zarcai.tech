@@ -38,19 +38,6 @@ export function markForm(count, rank) {
   return { pos };
 }
 
-// A quiet field the camera travels through behind the work and the films.
-export const TUNNEL = 60;
-export function dustForm(count) {
-  const pos = new Float32Array(count * 4);
-  for (let i = 0; i < count; i++) {
-    const lane = R(); let x, y; const z = -R() * TUNNEL;
-    if (lane < 0.42) { x = (Math.round((R() - 0.5) * 26) + 0) * 1.5; y = (lane < 0.21 ? -1 : 1) * 5.2; }                    // floor and ceiling datum lines
-    else { const a = R() * TAU, r = 3.4 + Math.pow(R(), 0.6) * 12; x = Math.cos(a) * r * 1.6; y = Math.sin(a) * r * 0.8; }
-    pos.set([x, y, z, lane < 0.42 ? 0.2 : 0.1 + R() * 0.5], i * 4);
-  }
-  return { pos };
-}
-
 // The bridge: a woven core (the agent), a ring, and six application nodes joined to it.
 export const NODES = 6, RING = 3.1;
 export const nodeAt = (i) => { const a = Math.PI / 2 - i * TAU / NODES; return [Math.cos(a) * RING, Math.sin(a) * RING, Z0]; };
@@ -72,4 +59,4 @@ export function coreForm(count) {
   return { pos };
 }
 
-export const FORMS = { noise: noiseForm, mark: markForm, dust: dustForm, core: coreForm };
+export const FORMS = { noise: noiseForm, mark: markForm, core: coreForm };

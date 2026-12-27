@@ -1,20 +1,19 @@
 // Project viewer: one full-screen strip of images and clips, with a shareable address (#work/<slug>).
-import { PROJECTS, FILMS } from './data.js';
+import { PROJECTS, CINEMATICS } from './data.js';
 import { $, $$, el, picture, tall, clamp, still } from './util.js';
 
 export function initViewer() {
   const d = $('#viewer'), strip = $('#strip'), name = $('#v-name'), meta = $('#v-meta'), note = $('#v-note'), count = $('#v-count'), prev = $('#v-prev'), next = $('#v-next'), after = $('#v-project');
-  let cur = null, back = null, pushed = false, seen;
+  let cur = null, back = null, pushed = false, seen, leaving = null; // leaving: the address is still on its way back
   const slugOf = () => (location.hash.match(/^#work\/([\w-]+)$/) || [])[1];
 
   function fill(p) {
-    cur = p; name.textContent = p.name; meta.textContent = `${p.type}, ${p.date}`; note.textContent = p.note; const cells = [], q = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
+    cur = p; name.textContent = p.name; meta.textContent = `${p.place} · ${p.type} · ${p.date}`; note.textContent = p.note; const cells = [], q = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
     const cell = (r, node) => { const li = el('li', {}, node); li.style.setProperty('--r', r.toFixed(4)); cells.push(li); };
-    const film = (f, w = 1280, h = 720) => cell(w / h, el('video', { src: `media/film/${f}.mp4`, poster: f === 'lumina-petra' ? 'media/film/lumina-petra-a.webp' : `media/film/${f}.webp`, muted: true, loop: true, playsinline: true, preload: 'none', controls: true, width: w, height: h, 'aria-label': `Film of ${p.name}` }));
+    const film = CINEMATICS.find((c) => c.project === p.slug) || p.film;
     p.images.slice(0, 1).forEach((im, i) => cell(im.w / im.h, picture(p.slug, i, im, sizes(im), { loading: 'eager', fetchpriority: 'high' })));
-    if (p.film) film(p.film.src, p.film.w, p.film.h);
+    if (film) cell(film.w / film.h, el('video', { src: `media/film/${film.src}.mp4`, poster: `media/film/${film.poster || film.src}.webp`, muted: true, loop: true, playsinline: true, preload: 'none', controls: true, width: film.w, height: film.h, 'aria-label': `Cinematic of ${p.name}` }));
     p.images.slice(1).forEach((im, i) => cell(im.w / im.h, picture(p.slug, i + 1, im, sizes(im))));
-    if (p.reel) FILMS.filter((f) => f.project === p.slug).forEach((f) => film(f.src));
     strip.replaceChildren(...cells); strip.scrollLeft = 0; strip.scrollTop = 0; after.textContent = `Next: ${q.name}`; after.onclick = () => { history.replaceState(null, '', `#work/${q.slug}`); fill(q); strip.focus({ preventScroll: true }); };
     for (const v of $$('video', strip)) v.muted = true;
     seen?.disconnect(); seen = new IntersectionObserver((es) => { for (const { target: v, isIntersecting } of es) if (isIntersecting && !still.matches) v.play().catch(() => {}); else v.pause(); }, { root: strip, threshold: 0.55 });
@@ -30,12 +29,16 @@ export function initViewer() {
   d.addEventListener('keydown', (e) => { if (e.target.closest('video')) return; if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
 
   function show(slug, opener) {
-    const p = PROJECTS.find((x) => x.slug === slug); if (!p) return; if (opener) back = opener;
+    const p = PROJECTS.find((x) => x.slug === slug); if (!p) return; if (leaving) { leaving.then(() => show(slug, opener)); return; } if (opener) back = opener;
     if (slugOf() !== slug) { history.pushState(null, '', `#work/${slug}`); pushed = true; }
-    fill(p); if (!d.open) { d.showModal(); document.documentElement.classList.add('viewing'); } strip.focus({ preventScroll: true });
+    fill(p); if (!d.open) { d.showModal(); shown = true; document.documentElement.classList.add('viewing'); } strip.focus({ preventScroll: true });
   }
-  function hide() { if (d.open) d.close(); }
-  d.addEventListener('close', () => { seen?.disconnect(); strip.replaceChildren(); document.documentElement.classList.remove('viewing'); if (slugOf()) { if (pushed) history.back(); else history.replaceState(null, '', location.pathname + location.search); } pushed = false; back?.focus({ preventScroll: true }); back = null; });
+  let shown = false;
+  function hide() { if (d.open) d.close(); done(); }
+  d.addEventListener('close', () => { if (!d.open) done(); }); // Escape comes this way
+  function done() {
+    if (!shown) return; shown = false; seen?.disconnect(); strip.replaceChildren(); document.documentElement.classList.remove('viewing'); if (slugOf()) { if (pushed) { leaving = new Promise((r) => { addEventListener('popstate', () => { leaving = null; r(); }, { once: true }); }); history.back(); } else history.replaceState(null, '', location.pathname + location.search); } pushed = false; back?.focus({ preventScroll: true }); back = null;
+  }
   $('[data-close]', d).onclick = hide;
   addEventListener('popstate', () => { const s = slugOf(); if (s) show(s); else hide(); });
   if (slugOf()) show(slugOf());

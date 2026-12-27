@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ZARC AI: Architecture × AI</title>
-<meta name="description" content="ZARC AI is an architectural AI studio. Renders and films from first massing to finished image, and ZARC AI Bridge, a free download that connects Claude to Revit, Rhino, Grasshopper, AutoCAD, SketchUp and Navisworks.">
+<title>ZARC AI: the integration of AI into architecture design</title>
+<meta name="description" content="ZARC AI is the integration of AI into architecture design: concept design, agentic modeling and cinematics. Home of ZARC AI Bridge, a free download that connects Claude to Revit, Rhino, Grasshopper, AutoCAD, SketchUp and Navisworks.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0B0B0B">
@@ -16,13 +16,13 @@
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ZARC AI">
-<meta property="og:title" content="ZARC AI: Architecture × AI">
-<meta property="og:description" content="Renders and films from first massing to finished image, and the tools that make them.">
+<meta property="og:title" content="ZARC AI is the integration of AI into architecture design">
+<meta property="og:description" content="Concept design, agentic modeling, cinematics, and the tools that make them.">
 <meta property="og:url" content="https://zarcai.tech/">
 <meta property="og:image" content="https://zarcai.tech/img/social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A lake pavilion, part point survey and part finished render, beside the words Architecture × AI">
+<meta property="og:image:alt" content="A lake pavilion drawn in points of light, beside the words ZARC AI is the integration of AI into architecture design">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/ZARCDatum-Light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/HankenGrotesk-100-900.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,156 +31,146 @@
 <script type="module" src="js/main.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://zarcai.tech/#org","name":"ZARC AI","url":"https://zarcai.tech/","logo":"https://zarcai.tech/img/icon-512.png","slogan":"Architecture × AI","sameAs":["https://www.instagram.com/zarc_ai_/"]},
+{"@type":"Organization","@id":"https://zarcai.tech/#org","name":"ZARC AI","url":"https://zarcai.tech/","logo":"https://zarcai.tech/img/icon-512.png","description":"ZARC AI is the integration of AI into architecture design.","sameAs":["https://www.instagram.com/zarc_ai_/"]},
 {"@type":"SoftwareApplication","name":"ZARC AI Bridge","operatingSystem":"Windows 10, Windows 11","applicationCategory":"DesignApplication","url":"https://zarcai.tech/#tools","publisher":{"@id":"https://zarcai.tech/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}
 ]}
 </script>
 </head>
 <body>
-<a class="skip" href="#work">Skip to the work</a>
+<a class="skip" href="#agentic">Skip the introduction</a>
 <canvas id="stage" aria-hidden="true"></canvas>
 
 <header class="bar" id="bar">
   <a class="brand" href="#top" aria-label="ZARC AI, back to the top"><img src="img/lockup.svg" width="140" height="40" alt=""></a>
   <nav class="links" aria-label="Main">
-    <a href="#work">Work</a><a href="#films">Films</a><a href="#tools">Tools</a><a href="#studio">Studio</a><a href="#contact">Contact</a>
+    <a href="#agentic">Modeling</a><a href="#cinema">Cinematics</a><a href="#work">Work</a><a href="#studio">Studio</a><a href="#tools">Tools</a><a href="#contact">Contact</a>
   </nav>
   <button class="menu-btn" id="menu-btn" type="button" aria-haspopup="dialog">Menu</button>
 </header>
 
 <dialog class="menu" id="menu" aria-label="Menu">
   <button class="menu-btn" type="button" data-close>Close</button>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#films">Films</a><a href="#tools">Tools</a><a href="#studio">Studio</a><a href="#training">Training</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#agentic">Modeling</a><a href="#cinema">Cinematics</a><a href="#work">Work</a><a href="#studio">Studio</a><a href="#tools">Tools</a><a href="#training">Training</a><a href="#contact">Contact</a></nav>
 </dialog>
 
 <main>
-  <section class="scan" id="top" aria-label="Introduction">
-    <div class="scan-view" id="scan-view">
-      <video class="film" id="film" muted playsinline preload="none" aria-label="Film of Lumina Petra: a site plan becomes an aerial, then the house"><source src="media/film/lumina-petra-open.mp4" type="video/mp4"></video>
-      <div class="scrim" id="scrim" aria-hidden="true"></div>
-
+  <section class="intro" id="top" aria-label="Introduction">
+    <div class="view" id="view">
       <div class="shot shot-title" data-shot="title">
-        <img class="flat" src="media/work/lake-pavilion/01-1280.webp" srcset="media/work/lake-pavilion/01-1280.webp 1280w, media/work/lake-pavilion/01-2200.webp 2200w" sizes="100vw" width="5504" height="3072" alt="Pavilion with dark sail-like roofs reflected in a mountain lake at dusk" loading="lazy">
+        <img class="flat" src="media/still/opening-1600.webp" width="1600" height="900" alt="The lake pavilion in its valley, drawn in points of light">
         <div class="shot-in">
-          <p class="label">Architectural AI studio</p>
-          <h1>Architecture <br>× AI</h1>
-          <p class="lead">ZARC AI takes a building from first massing to finished film, and builds the tools that do it.</p>
-          <p class="acts"><a class="btn solid" href="#work">See the work</a><a class="btn" href="#tools">Get the Bridge</a></p>
+          <p class="label">Architecture × AI</p>
+          <h1>ZARC AI is the integration of AI into architecture design.</h1>
+          <p class="acts"><a class="btn" href="#work">See the work <span aria-hidden="true">→</span></a><a class="btn" href="#tools">Get the Bridge <span aria-hidden="true">→</span></a></p>
         </div>
       </div>
 
-      <div class="shot" data-shot="lake">
-        <div class="shot-in">
-          <h2 class="d3">Survey to render</h2>
-          <p>A lake pavilion in copper scale, surveyed as points, then resolved into the finished image.</p>
+      <div class="shot" data-shot="concept">
+        <img class="flat" src="media/still/concept-1600.webp" width="1600" height="900" alt="The lake pavilion, half pencil drawing and half finished render" loading="lazy">
+        <div class="card">
+          <p class="label">01 · <span data-place="lake-pavilion">Lake pavilion · Guizhou, China</span></p>
+          <h2>Concept design</h2>
+          <p>From pencil to finished image. <span class="only-fine">Move across the drawing to paint it.</span></p>
         </div>
       </div>
 
-      <div class="shot" data-shot="model">
-        <div class="flat pair"><img src="media/work/harbour-tower/02-1280.webp" width="5504" height="3072" alt="White clay model of the harbour tower, its terminal and marina" loading="lazy"><img src="media/work/harbour-tower/01-1280.webp" width="5504" height="3072" alt="The finished render from the same camera, at dusk" loading="lazy"></div>
-        <div class="shot-in">
-          <h2 class="d3">Model to render</h2>
-          <p>The same harbour tower, the same camera. <span class="only-fine">Move across it to see the model underneath.</span></p>
-        </div>
-      </div>
-
-      <div class="shot" data-shot="film">
-        <div class="shot-in">
-          <h2 class="d3">Plan to film</h2>
-          <p>A site plan becomes an aerial, then a house you can walk around.</p>
-        </div>
-      </div>
-
-      <div class="wipe" id="wipe" aria-hidden="true"><span>Render</span><span>Model</span></div>
-      <div class="lens" id="lens" aria-hidden="true"><span>Model</span></div>
       <div class="hair" id="hair" aria-hidden="true"><i></i><i></i><span></span></div>
-
       <dl class="block" id="block" aria-hidden="true">
-        <div><dt>Project</dt><dd data-b="name">Lake pavilion</dd></div>
+        <div><dt>Project</dt><dd data-place="lake-pavilion" data-only="name">Lake pavilion</dd></div>
+        <div><dt>Set in</dt><dd data-place="lake-pavilion" data-only="place">Guizhou, China</dd></div>
         <div><dt>Points</dt><dd data-b="n">0</dd></div>
-        <div><dt>Resolved</dt><dd data-b="r">0%</dd></div>
         <div><dt>Camera</dt><dd data-b="c">0.0° 0.0°</dd></div>
       </dl>
-      <nav class="steps" id="steps" aria-label="Introduction, in four parts">
-        <button type="button" data-to="0">Survey</button><button type="button" data-to="1.34">Render</button><button type="button" data-to="2.98">Model</button><button type="button" data-to="5.3">Film</button>
+      <nav class="steps" id="steps" aria-label="Introduction, in three chapters">
+        <button type="button">Concept design</button><button type="button">Agentic modeling</button><button type="button">Cinematics</button>
       </nav>
     </div>
   </section>
 
-  <section class="work" id="work" aria-labelledby="work-h">
-    <div class="work-view" id="work-view">
-      <div class="work-head">
-        <h2 id="work-h">Work</h2>
-        <div class="work-bar">
-          <div class="set" id="filters" role="group" aria-label="Filter by type"></div>
-          <div class="set views" id="views" role="group" aria-label="Layout"><button type="button" data-view="field">Fly through</button><button type="button" data-view="grid">Grid</button></div>
-        </div>
+  <section class="build" id="agentic" aria-labelledby="agentic-h">
+    <div class="build-view">
+      <img class="flat" src="media/still/agentic-1600.webp" width="1600" height="900" alt="The bay towers, their lower half finished and their upper half still a line model" loading="lazy">
+      <div class="card">
+        <p class="label">02 · <span data-place="bay-towers">Bay towers · Miami, USA</span></p>
+        <h2 id="agentic-h">Agentic modeling</h2>
+        <p>An agent sets out the site, raises the building floor by floor, then gives it materials and light.</p>
+        <ol class="log" id="log"><li>Site and city</li><li>Plinth and first floors</li><li>Three blades</li><li>Materials and light</li><li>The finished view</li></ol>
+        <p class="data" id="drawn"></p>
       </div>
-      <ul class="plates" id="plates">
-        <!-- list:work -->
-        <li class="plate s8" data-slug="miraj-sanctuary"><a href="media/work/miraj-sanctuary/01-2200.webp"><div class="pic"><img alt="White sanctuary with two slender spires, reflected in a still lagoon" width="5504" height="3072" sizes="(min-width: 761px) 62vw, 100vw" srcset="media/work/miraj-sanctuary/01-640.webp 640w, media/work/miraj-sanctuary/01-1280.webp 1280w, media/work/miraj-sanctuary/01-2200.webp 2200w" src="media/work/miraj-sanctuary/01-1280.webp" decoding="async" loading="eager"></div><div class="cap"><b>Miraj Sanctuary</b><span class="data">Culture, May 2026</span></div></a></li>
-        <li class="plate tall s4" data-slug="nautilus"><a href="media/work/nautilus/01-1600.webp"><div class="pic"><img alt="Aerial of a white spiral building on a sand spit between lagoon and sea" width="3072" height="5504" sizes="(min-width: 761px) 32vw, 100vw" srcset="media/work/nautilus/01-480.webp 480w, media/work/nautilus/01-960.webp 960w, media/work/nautilus/01-1600.webp 1600w" src="media/work/nautilus/01-960.webp" decoding="async" loading="eager"></div><div class="cap"><b>Nautilus</b><span class="data">Culture, Oct 2026</span></div></a></li>
-        <li class="plate tall s4" data-slug="bay-towers"><a href="media/work/bay-towers/01-1600.webp"><div class="pic"><img alt="Cluster of three twisting towers at the edge of a bay at dusk" width="3712" height="4608" sizes="(min-width: 761px) 32vw, 100vw" srcset="media/work/bay-towers/01-480.webp 480w, media/work/bay-towers/01-960.webp 960w, media/work/bay-towers/01-1600.webp 1600w" src="media/work/bay-towers/01-960.webp" decoding="async" loading="lazy"></div><div class="cap"><b>Bay towers</b><span class="data">Urban, Nov 2026</span></div></a></li>
-        <li class="plate s8" data-slug="lumina-petra"><a href="media/work/lumina-petra/01-2200.webp"><div class="pic"><img alt="Travertine house on a cliff, its pool spilling over the edge into the sea" width="5504" height="3072" sizes="(min-width: 761px) 62vw, 100vw" srcset="media/work/lumina-petra/01-640.webp 640w, media/work/lumina-petra/01-1280.webp 1280w, media/work/lumina-petra/01-2200.webp 2200w" src="media/work/lumina-petra/01-1280.webp" decoding="async" loading="lazy"></div><div class="cap"><b>Lumina Petra</b><span class="data">Homes, May 2026</span></div></a></li>
-        <li class="plate tall s4" data-slug="wave-hall"><a href="media/work/wave-hall/01-1600.webp"><div class="pic"><img alt="Flowing concrete facade over a glazed entrance, a woman in rust red below" width="3072" height="5504" sizes="(min-width: 761px) 32vw, 100vw" srcset="media/work/wave-hall/01-480.webp 480w, media/work/wave-hall/01-960.webp 960w, media/work/wave-hall/01-1600.webp 1600w" src="media/work/wave-hall/01-960.webp" decoding="async" loading="lazy"></div><div class="cap"><b>Wave hall</b><span class="data">Culture, Jul 2026</span></div></a></li>
-        <li class="plate s8" data-slug="penthouse-dubai"><a href="media/work/penthouse-dubai/01-2200.webp"><div class="pic"><img alt="Double-height living room with arched windows and a travertine fireplace" width="5504" height="3072" sizes="(min-width: 761px) 62vw, 100vw" srcset="media/work/penthouse-dubai/01-640.webp 640w, media/work/penthouse-dubai/01-1280.webp 1280w, media/work/penthouse-dubai/01-2200.webp 2200w" src="media/work/penthouse-dubai/01-1280.webp" decoding="async" loading="lazy"></div><div class="cap"><b>Penthouse, Dubai</b><span class="data">Interiors, Oct 2026</span></div></a></li>
-        <li class="plate s8" data-slug="marina-island"><a href="media/work/marina-island/01-2200.webp"><div class="pic"><img alt="Aerial of a white and bronze waterfront complex with glass domes and yachts" width="5504" height="3072" sizes="(min-width: 761px) 62vw, 100vw" srcset="media/work/marina-island/01-640.webp 640w, media/work/marina-island/01-1280.webp 1280w, media/work/marina-island/01-2200.webp 2200w" src="media/work/marina-island/01-1280.webp" decoding="async" loading="lazy"></div><div class="cap"><b>Marina island</b><span class="data">Urban, Apr 2026</span></div></a></li>
-        <li class="plate tall s4" data-slug="circle-villa"><a href="media/work/circle-villa/01-1600.webp"><div class="pic"><img alt="White circular villa on a cliff above a bright sea" width="3712" height="4608" sizes="(min-width: 761px) 32vw, 100vw" srcset="media/work/circle-villa/01-480.webp 480w, media/work/circle-villa/01-960.webp 960w, media/work/circle-villa/01-1600.webp 1600w" src="media/work/circle-villa/01-960.webp" decoding="async" loading="lazy"></div><div class="cap"><b>Circle villa</b><span class="data">Homes, Sep 2026</span></div></a></li>
-        <li class="plate tall s3" data-slug="diagrid-tower"><a href="media/work/diagrid-tower/01-1600.webp"><div class="pic"><img alt="Dark faceted tower with exposed diagonal frame at golden hour" width="3392" height="5056" sizes="(min-width: 761px) 32vw, 100vw" srcset="media/work/diagrid-tower/01-480.webp 480w, media/work/diagrid-tower/01-960.webp 960w, media/work/diagrid-tower/01-1600.webp 1600w" src="media/work/diagrid-tower/01-960.webp" decoding="async" loading="lazy"></div><div class="cap"><b>Diagrid tower</b><span class="data">Urban, Feb 2026</span></div></a></li>
-        <li class="plate tall s3" data-slug="green-marble-hotel"><a href="media/work/green-marble-hotel/01-1600.webp"><div class="pic"><img alt="Vaulted restaurant with green banquettes and a glowing arch" width="3712" height="4608" sizes="(min-width: 761px) 32vw, 100vw" srcset="media/work/green-marble-hotel/01-480.webp 480w, media/work/green-marble-hotel/01-960.webp 960w, media/work/green-marble-hotel/01-1600.webp 1600w" src="media/work/green-marble-hotel/01-960.webp" decoding="async" loading="lazy"></div><div class="cap"><b>Green marble hotel</b><span class="data">Interiors, May 2026</span></div></a></li>
-        <li class="plate s6" data-slug="rock-villa"><a href="media/work/rock-villa/01-2200.webp"><div class="pic"><img alt="Angular white concrete villa among rocks beside a pool" width="5504" height="3072" sizes="(min-width: 761px) 48vw, 100vw" srcset="media/work/rock-villa/01-640.webp 640w, media/work/rock-villa/01-1280.webp 1280w, media/work/rock-villa/01-2200.webp 2200w" src="media/work/rock-villa/01-1280.webp" decoding="async" loading="lazy"></div><div class="cap"><b>Rock villa</b><span class="data">Homes, May 2026</span></div></a></li>
-        <li class="plate s8" data-slug="workplace-london"><a href="media/work/workplace-london/01-2200.webp"><div class="pic"><img alt="Open office with felt ceiling clouds and planters, the London skyline behind" width="5504" height="3072" sizes="(min-width: 761px) 62vw, 100vw" srcset="media/work/workplace-london/01-640.webp 640w, media/work/workplace-london/01-1280.webp 1280w, media/work/workplace-london/01-2200.webp 2200w" src="media/work/workplace-london/01-1280.webp" decoding="async" loading="lazy"></div><div class="cap"><b>Workplace, London</b><span class="data">Interiors, Jun 2026</span></div></a></li>
-        <li class="plate tall s4" data-slug="checkerboard-apartment"><a href="media/work/checkerboard-apartment/01-1600.webp"><div class="pic"><img alt="Pink dining room with a lacquered table and paper lantern" width="3072" height="5504" sizes="(min-width: 761px) 32vw, 100vw" srcset="media/work/checkerboard-apartment/01-480.webp 480w, media/work/checkerboard-apartment/01-960.webp 960w, media/work/checkerboard-apartment/01-1600.webp 1600w" src="media/work/checkerboard-apartment/01-960.webp" decoding="async" loading="lazy"></div><div class="cap"><b>Checkerboard apartment</b><span class="data">Interiors, Oct 2026</span></div></a></li>
-        <li class="plate s6" data-slug="sea-suite"><a href="media/work/sea-suite/01-2200.webp"><div class="pic"><img alt="Plaster lounge with curved sofas, a woman at the window facing a sea stack" width="5504" height="3072" sizes="(min-width: 761px) 48vw, 100vw" srcset="media/work/sea-suite/01-640.webp 640w, media/work/sea-suite/01-1280.webp 1280w, media/work/sea-suite/01-2200.webp 2200w" src="media/work/sea-suite/01-1280.webp" decoding="async" loading="lazy"></div><div class="cap"><b>Sea suite</b><span class="data">Interiors, Jan 2026</span></div></a></li>
-        <li class="plate s6" data-slug="harbour-tower"><a href="media/work/harbour-tower/01-2200.webp"><div class="pic"><img alt="Ribbed tower and faceted terminal on a harbour at dusk" width="5504" height="3072" sizes="(min-width: 761px) 48vw, 100vw" srcset="media/work/harbour-tower/01-640.webp 640w, media/work/harbour-tower/01-1280.webp 1280w, media/work/harbour-tower/01-2200.webp 2200w" src="media/work/harbour-tower/01-1280.webp" decoding="async" loading="lazy"></div><div class="cap"><b>Harbour tower</b><span class="data">Urban, Apr 2026</span></div></a></li>
-        <li class="plate s12" data-slug="lake-pavilion"><a href="media/work/lake-pavilion/01-2200.webp"><div class="pic"><img alt="Pavilion with dark sail-like roofs reflected in a mountain lake at dusk" width="5504" height="3072" sizes="(min-width: 761px) 94vw, 100vw" srcset="media/work/lake-pavilion/01-640.webp 640w, media/work/lake-pavilion/01-1280.webp 1280w, media/work/lake-pavilion/01-2200.webp 2200w" src="media/work/lake-pavilion/01-1280.webp" decoding="async" loading="lazy"></div><div class="cap"><b>Lake pavilion</b><span class="data">Culture, Nov 2026</span></div></a></li>
-        <!-- /list:work -->
-      </ul>
     </div>
   </section>
 
-  <section class="films" id="films" aria-labelledby="films-h">
-    <div class="head">
-      <h2 id="films-h">Films</h2>
-      <p class="lead">Finished renders, set in motion.</p>
+  <section class="cinema" id="cinema" aria-labelledby="cinema-h">
+    <div class="cine-view">
+      <canvas class="glow" id="glow" width="32" height="18" aria-hidden="true"></canvas>
+      <div class="cine-copy">
+        <h2 class="label" id="cinema-h">03 · Cinematics</h2>
+        <ul class="reel" id="reel">
+          <!-- list:cinema -->
+          <li><a href="media/film/circle-villa-film.mp4">Circle villa</a><span class="label">French Riviera</span></li>
+          <li><a href="media/film/lumina-petra-open.mp4">Lumina Petra</a><span class="label">Amalfi Coast, Italy</span></li>
+          <li><a href="media/film/nautilus.mp4">Nautilus</a><span class="label">Algarve, Portugal</span></li>
+          <li><a href="media/film/miraj-sanctuary.mp4">Miraj Sanctuary</a><span class="label">Doha, Qatar</span></li>
+          <li><a href="media/film/bay-towers.mp4">Bay towers</a><span class="label">Miami, USA</span></li>
+          <li><a href="media/film/penthouse-03.mp4">Penthouse</a><span class="label">Dubai, UAE</span></li>
+          <!-- /list:cinema -->
+        </ul>
+        <p class="cine-foot"><a class="btn" id="cine-see" href="#work">See the project</a><button class="btn quiet" type="button" id="cine-hold">Pause</button></p>
+      </div>
+      <div class="cine-box" id="cine-box" aria-hidden="true"><div class="screen" id="screen"></div></div>
     </div>
-    <div class="wall" id="wall"><ul class="reel" id="reel" tabindex="0" aria-label="Films, scroll sideways">
-      <!-- list:films -->
-      <li><a class="screen" href="media/film/penthouse-03.mp4" aria-label="Penthouse, Dubai, Pool hall"><img src="media/film/penthouse-03.webp" alt="" loading="lazy" width="960" height="540"></a></li>
-      <li><a class="screen" href="media/film/lumina-petra-open.mp4" aria-label="Lumina Petra, Site plan to sea"><img src="media/film/lumina-petra-a.webp" alt="" loading="lazy" width="960" height="540"></a></li>
-      <li><a class="screen" href="media/film/miraj-sanctuary.mp4" aria-label="Miraj Sanctuary, Water, arch, light"><img src="media/film/miraj-sanctuary.webp" alt="" loading="lazy" width="960" height="540"></a></li>
-      <li><a class="screen" href="media/film/penthouse-02.mp4" aria-label="Penthouse, Dubai, Bedroom at sunset"><img src="media/film/penthouse-02.webp" alt="" loading="lazy" width="960" height="540"></a></li>
-      <li><a class="screen" href="media/film/penthouse-06.mp4" aria-label="Penthouse, Dubai, Wardrobe"><img src="media/film/penthouse-06.webp" alt="" loading="lazy" width="960" height="540"></a></li>
-      <li><a class="screen" href="media/film/workplace-london.mp4" aria-label="Workplace, London, Walk the floor"><img src="media/film/workplace-london.webp" alt="" loading="lazy" width="960" height="540"></a></li>
-      <li><a class="screen" href="media/film/penthouse-08.mp4" aria-label="Penthouse, Dubai, Steam room"><img src="media/film/penthouse-08.webp" alt="" loading="lazy" width="960" height="540"></a></li>
-      <li><a class="screen" href="media/film/penthouse-01.mp4" aria-label="Penthouse, Dubai, Living room"><img src="media/film/penthouse-01.webp" alt="" loading="lazy" width="960" height="540"></a></li>
-      <li><a class="screen" href="media/film/circle-villa.mp4" aria-label="Circle villa, Aerial"><img src="media/film/circle-villa.webp" alt="" loading="lazy" width="960" height="540"></a></li>
-      <li><a class="screen" href="media/film/penthouse-05.mp4" aria-label="Penthouse, Dubai, Bath"><img src="media/film/penthouse-05.webp" alt="" loading="lazy" width="960" height="540"></a></li>
-      <li><a class="screen" href="media/film/penthouse-07.mp4" aria-label="Penthouse, Dubai, Cinema"><img src="media/film/penthouse-07.webp" alt="" loading="lazy" width="960" height="540"></a></li>
-      <li><a class="screen" href="media/film/penthouse-04.mp4" aria-label="Penthouse, Dubai, Dining room"><img src="media/film/penthouse-04.webp" alt="" loading="lazy" width="960" height="540"></a></li>
-      <li><a class="screen" href="media/film/penthouse-10.mp4" aria-label="Penthouse, Dubai, Alabaster lamp"><img src="media/film/penthouse-10.webp" alt="" loading="lazy" width="960" height="540"></a></li>
-      <li><a class="screen" href="media/film/penthouse-09.mp4" aria-label="Penthouse, Dubai, Table setting"><img src="media/film/penthouse-09.webp" alt="" loading="lazy" width="960" height="540"></a></li>
-      <!-- /list:films -->
-    </ul></div>
-    <div class="wall-foot">
-      <p id="now" aria-live="polite"></p>
-      <div class="set"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-h">
+    <div class="work-head">
+      <div><p class="label">04 · Work</p><h2 id="work-h">Concept projects</h2></div>
+      <div class="set" id="filters" role="group" aria-label="Filter by type"></div>
+    </div>
+    <div class="wall" id="plates">
+      <!-- list:work -->
+      <ul class="row"><li class="plate" data-slug="miraj-sanctuary"><a href="media/work/miraj-sanctuary/01-2200.webp"><img alt="White sanctuary with two slender spires, reflected in a still lagoon" width="5504" height="3072" sizes="(min-width: 900px) 72vw, 100vw" srcset="media/work/miraj-sanctuary/01-640.webp 640w, media/work/miraj-sanctuary/01-1280.webp 1280w, media/work/miraj-sanctuary/01-2200.webp 2200w" src="media/work/miraj-sanctuary/01-1280.webp" decoding="async" loading="lazy"><span class="cap"><b>Miraj Sanctuary</b><span class="label">Doha, Qatar</span></span></a></li><li class="plate tall" data-slug="nautilus"><a href="media/work/nautilus/01-1600.webp"><img alt="Aerial of a white spiral building on a sand spit between lagoon and sea" width="3072" height="5504" sizes="(min-width: 900px) 34vw, 50vw" srcset="media/work/nautilus/01-480.webp 480w, media/work/nautilus/01-960.webp 960w, media/work/nautilus/01-1600.webp 1600w" src="media/work/nautilus/01-960.webp" decoding="async" loading="lazy"><span class="cap"><b>Nautilus</b><span class="label">Algarve, Portugal</span></span></a></li><li class="plate tall" data-slug="bay-towers"><a href="media/work/bay-towers/01-1600.webp"><img alt="Cluster of three twisting towers at the edge of a bay at dusk" width="3712" height="4608" sizes="(min-width: 900px) 34vw, 50vw" srcset="media/work/bay-towers/01-480.webp 480w, media/work/bay-towers/01-960.webp 960w, media/work/bay-towers/01-1600.webp 1600w" src="media/work/bay-towers/01-960.webp" decoding="async" loading="lazy"><span class="cap"><b>Bay towers</b><span class="label">Miami, USA</span></span></a></li><li class="plate" data-slug="lumina-petra"><a href="media/work/lumina-petra/01-2200.webp"><img alt="Travertine house on a cliff, its pool spilling over the edge into the sea" width="5504" height="3072" sizes="(min-width: 900px) 72vw, 100vw" srcset="media/work/lumina-petra/01-640.webp 640w, media/work/lumina-petra/01-1280.webp 1280w, media/work/lumina-petra/01-2200.webp 2200w" src="media/work/lumina-petra/01-1280.webp" decoding="async" loading="lazy"><span class="cap"><b>Lumina Petra</b><span class="label">Amalfi Coast, Italy</span></span></a></li></ul>
+      <ul class="row"><li class="plate tall" data-slug="wave-hall"><a href="media/work/wave-hall/01-1600.webp"><img alt="Flowing concrete facade over a glazed entrance, a woman in rust red below" width="3072" height="5504" sizes="(min-width: 900px) 34vw, 50vw" srcset="media/work/wave-hall/01-480.webp 480w, media/work/wave-hall/01-960.webp 960w, media/work/wave-hall/01-1600.webp 1600w" src="media/work/wave-hall/01-960.webp" decoding="async" loading="lazy"><span class="cap"><b>Wave hall</b><span class="label">Bodrum, Turkey</span></span></a></li><li class="plate" data-slug="penthouse-dubai"><a href="media/work/penthouse-dubai/01-2200.webp"><img alt="Double-height living room with arched windows and a travertine fireplace" width="5504" height="3072" sizes="(min-width: 900px) 72vw, 100vw" srcset="media/work/penthouse-dubai/01-640.webp 640w, media/work/penthouse-dubai/01-1280.webp 1280w, media/work/penthouse-dubai/01-2200.webp 2200w" src="media/work/penthouse-dubai/01-1280.webp" decoding="async" loading="lazy"><span class="cap"><b>Penthouse</b><span class="label">Dubai, UAE</span></span></a></li><li class="plate" data-slug="marina-island"><a href="media/work/marina-island/01-2200.webp"><img alt="Aerial of a white and bronze waterfront complex with glass domes and yachts" width="5504" height="3072" sizes="(min-width: 900px) 72vw, 100vw" srcset="media/work/marina-island/01-640.webp 640w, media/work/marina-island/01-1280.webp 1280w, media/work/marina-island/01-2200.webp 2200w" src="media/work/marina-island/01-1280.webp" decoding="async" loading="lazy"><span class="cap"><b>Marina island</b><span class="label">Singapore</span></span></a></li><li class="plate tall" data-slug="circle-villa"><a href="media/work/circle-villa/01-1600.webp"><img alt="White circular villa on a cliff above a bright sea" width="3712" height="4608" sizes="(min-width: 900px) 34vw, 50vw" srcset="media/work/circle-villa/01-480.webp 480w, media/work/circle-villa/01-960.webp 960w, media/work/circle-villa/01-1600.webp 1600w" src="media/work/circle-villa/01-960.webp" decoding="async" loading="lazy"><span class="cap"><b>Circle villa</b><span class="label">French Riviera</span></span></a></li></ul>
+      <ul class="row"><li class="plate tall" data-slug="diagrid-tower"><a href="media/work/diagrid-tower/01-1600.webp"><img alt="Dark faceted tower with exposed diagonal frame at golden hour" width="3392" height="5056" sizes="(min-width: 900px) 34vw, 50vw" srcset="media/work/diagrid-tower/01-480.webp 480w, media/work/diagrid-tower/01-960.webp 960w, media/work/diagrid-tower/01-1600.webp 1600w" src="media/work/diagrid-tower/01-960.webp" decoding="async" loading="lazy"><span class="cap"><b>Diagrid tower</b><span class="label">New York, USA</span></span></a></li><li class="plate tall" data-slug="green-marble-hotel"><a href="media/work/green-marble-hotel/01-1600.webp"><img alt="Vaulted restaurant with green banquettes and a glowing arch" width="3712" height="4608" sizes="(min-width: 900px) 34vw, 50vw" srcset="media/work/green-marble-hotel/01-480.webp 480w, media/work/green-marble-hotel/01-960.webp 960w, media/work/green-marble-hotel/01-1600.webp 1600w" src="media/work/green-marble-hotel/01-960.webp" decoding="async" loading="lazy"><span class="cap"><b>Green marble hotel</b><span class="label">Milan, Italy</span></span></a></li><li class="plate" data-slug="rock-villa"><a href="media/work/rock-villa/01-2200.webp"><img alt="Angular white concrete villa among rocks beside a pool" width="5504" height="3072" sizes="(min-width: 900px) 72vw, 100vw" srcset="media/work/rock-villa/01-640.webp 640w, media/work/rock-villa/01-1280.webp 1280w, media/work/rock-villa/01-2200.webp 2200w" src="media/work/rock-villa/01-1280.webp" decoding="async" loading="lazy"><span class="cap"><b>Rock villa</b><span class="label">Mallorca, Spain</span></span></a></li><li class="plate" data-slug="workplace-london"><a href="media/work/workplace-london/01-2200.webp"><img alt="Open office with felt ceiling clouds and planters, the London skyline behind" width="5504" height="3072" sizes="(min-width: 900px) 72vw, 100vw" srcset="media/work/workplace-london/01-640.webp 640w, media/work/workplace-london/01-1280.webp 1280w, media/work/workplace-london/01-2200.webp 2200w" src="media/work/workplace-london/01-1280.webp" decoding="async" loading="lazy"><span class="cap"><b>Workplace</b><span class="label">London, UK</span></span></a></li></ul>
+      <ul class="row"><li class="plate tall" data-slug="checkerboard-apartment"><a href="media/work/checkerboard-apartment/01-1600.webp"><img alt="Pink dining room with a lacquered table and paper lantern" width="3072" height="5504" sizes="(min-width: 900px) 34vw, 50vw" srcset="media/work/checkerboard-apartment/01-480.webp 480w, media/work/checkerboard-apartment/01-960.webp 960w, media/work/checkerboard-apartment/01-1600.webp 1600w" src="media/work/checkerboard-apartment/01-960.webp" decoding="async" loading="lazy"><span class="cap"><b>Checkerboard apartment</b><span class="label">Paris, France</span></span></a></li><li class="plate" data-slug="sea-suite"><a href="media/work/sea-suite/01-2200.webp"><img alt="Plaster lounge with curved sofas, a woman at the window facing a sea stack" width="5504" height="3072" sizes="(min-width: 900px) 72vw, 100vw" srcset="media/work/sea-suite/01-640.webp 640w, media/work/sea-suite/01-1280.webp 1280w, media/work/sea-suite/01-2200.webp 2200w" src="media/work/sea-suite/01-1280.webp" decoding="async" loading="lazy"><span class="cap"><b>Sea suite</b><span class="label">Capri, Italy</span></span></a></li><li class="plate" data-slug="harbour-tower"><a href="media/work/harbour-tower/01-2200.webp"><img alt="Ribbed tower and faceted terminal on a harbour at dusk" width="5504" height="3072" sizes="(min-width: 900px) 72vw, 100vw" srcset="media/work/harbour-tower/01-640.webp 640w, media/work/harbour-tower/01-1280.webp 1280w, media/work/harbour-tower/01-2200.webp 2200w" src="media/work/harbour-tower/01-1280.webp" decoding="async" loading="lazy"><span class="cap"><b>Harbour tower</b><span class="label">Busan, South Korea</span></span></a></li><li class="plate" data-slug="lake-pavilion"><a href="media/work/lake-pavilion/01-2200.webp"><img alt="Pavilion with dark sail-like roofs reflected in a mountain lake at dusk" width="5504" height="3072" sizes="(min-width: 900px) 72vw, 100vw" srcset="media/work/lake-pavilion/01-640.webp 640w, media/work/lake-pavilion/01-1280.webp 1280w, media/work/lake-pavilion/01-2200.webp 2200w" src="media/work/lake-pavilion/01-1280.webp" decoding="async" loading="lazy"><span class="cap"><b>Lake pavilion</b><span class="label">Guizhou, China</span></span></a></li></ul>
+      <!-- /list:work -->
+    </div>
+  </section>
+
+  <section class="lab" id="studio" aria-labelledby="studio-h">
+    <div class="field" id="field"></div>
+    <img class="flat" src="media/still/studio-1000.webp" width="1000" height="880" alt="Nine generated towers, drawn floor by floor in white line" loading="lazy">
+    <div class="lab-copy">
+      <div><p class="label">05 · Studio</p><h2 id="studio-h">We build the intelligence inside design</h2></div>
+      <ul class="does">
+        <li>AI integration into architecture design</li>
+        <li>Custom AI apps for design, modeling, BIM and visualization</li>
+        <li>AI integration into architecture software</li>
+        <li>Generative design</li>
+      </ul>
+      <div class="read" id="read">
+        <p class="lab-hint">Nine towers, generated here in your browser. Pick one and the next nine grow from it.</p>
+        <dl>
+          <div><dt>Selected</dt><dd data-r="n">Option 5</dd></div>
+          <div><dt>Storeys</dt><dd data-r="s">56</dd></div>
+          <div><dt>Height</dt><dd data-r="h">202 m</dd></div>
+          <div><dt>Floor area</dt><dd data-r="a"></dd></div>
+          <div><dt>Generation</dt><dd id="gen">1</dd></div>
+        </dl>
+        <button class="btn quiet" type="button" id="again">Start again</button>
+      </div>
     </div>
   </section>
 
   <section class="tools" id="tools" aria-labelledby="tools-h">
     <div class="tools-top">
       <div class="tools-copy">
-        <p class="label">ZARC AI Bridge</p>
+        <p class="label">06 · Tools · ZARC AI Bridge</p>
         <h2 id="tools-h">One agent. Your software.</h2>
         <p class="lead">The Bridge connects Claude to the design applications on your PC. Ask in plain words. It reads the model, tries the change, then makes it.</p>
-        <p class="acts"><a class="btn solid" data-download href="bridge/#download">Download for Windows</a><a class="btn" href="bridge/">Install guide</a></p>
-        <p class="fine" id="get-note" role="status">Free, no licence key. <span data-version>Version 0.2.0, 47 MB.</span> Needs Claude Desktop on Windows 10 or 11.</p>
+        <p class="acts"><a class="btn solid" data-download href="bridge/#download">Download for Windows <span aria-hidden="true">→</span></a></p>
+        <p class="fine" id="get-note" role="status">Free, no licence key. <span data-version>Version 0.2.0, 47 MB.</span></p>
       </div>
-      <div class="core" id="core">
-        <img class="flat" src="media/film/bridge.webp" width="1080" height="1350" alt="" loading="lazy">
-        <div class="nodes" id="nodes" role="tablist" aria-label="Applications"></div>
-      </div>
+      <div class="core" id="core"><div class="nodes" id="nodes" role="tablist" aria-label="Applications"></div></div>
     </div>
 
     <div class="ask" id="ask" role="tabpanel" aria-live="polite">
@@ -196,75 +186,74 @@
       <!-- /list:apps -->
     </div>
 
-    <ul class="facts">
-      <li><h3>Dry run first</h3><p>A script can run once, report what it would change, and roll back. Nothing is kept until you say so.</p></li>
-      <li><h3>One undo step</h3><p>Every scripted change is a single undo in your application, named ZARC AI.</p></li>
-      <li><h3>Read-only switch</h3><p>Turn scripts and commands off and the Bridge can only look: query, measure, capture views.</p></li>
-      <li><h3>Runs on your PC</h3><p>The Bridge sends nothing to us. What Claude reads from your model goes to Anthropic, under your own Claude account.</p></li>
-    </ul>
-
-    <div class="reels">
-      <figure><video controls playsinline preload="none" poster="media/film/bridge.webp" width="1080" height="1350" aria-label="How the Bridge works"><source src="media/film/bridge.mp4" type="video/mp4"></video><figcaption><h3>How the Bridge works</h3><p>One job in each application, from a tower in Revit to clashes in Navisworks. 2 min 15 s, with sound.</p></figcaption></figure>
-      <figure><video controls playsinline preload="none" poster="media/film/pipeline.webp" width="1080" height="1350" aria-label="Interior pipeline"><source src="media/film/pipeline.mp4" type="video/mp4"></video><figcaption><h3>Interior pipeline</h3><p>One lounge, from SketchUp model to render: furniture schedule, materials, prompt, image. 1 min 33 s, silent.</p></figcaption></figure>
+    <div class="setup" id="setup">
+      <h3 class="label">Set-up</h3>
+      <ol>
+        <li><b>Download</b><span>Windows 10 or 11, with Claude Desktop.</span></li>
+        <li><b>Install</b><span>In Claude Desktop: Settings, Extensions, Advanced settings, Install Extension. Pick the file.</span></li>
+        <li><b>Ask</b><span>Restart your design software, then ask Claude: “What can ZARC AI work with on this PC?”</span></li>
+      </ol>
+      <a class="btn quiet" href="bridge/">Full guide <span aria-hidden="true">→</span></a>
     </div>
 
+    <ul class="facts">
+      <li><h3>Dry run first</h3><p>A script reports what it would change, then rolls back.</p></li>
+      <li><h3>One undo step</h3><p>Every scripted change is a single undo.</p></li>
+      <li><h3>Read-only switch</h3><p>With scripts off, the Bridge can only look.</p></li>
+    </ul>
+
     <div class="more">
-      <h3 class="d3">More tools</h3>
+      <h3 class="label">More tools</h3>
       <ul id="tool-list">
         <!-- list:tools -->
         <li><h3>ZARC Studio</h3><p>Generative image tools inside Rhino and Grasshopper, so a view becomes a render without leaving the model.</p><a class="text" href="mailto:info@zarcai.tech?subject=ZARC%20Studio">Ask about early access</a></li>
-        <li><h3>Still to motion</h3><p>Finished renders turned into short films with Veo.</p><a class="text" href="mailto:info@zarcai.tech?subject=Still%20to%20motion">Ask about early access</a></li>
+        <li><h3>Still to motion</h3><p>Finished renders turned into short cinematics with Veo.</p><a class="text" href="mailto:info@zarcai.tech?subject=Still%20to%20motion">Ask about early access</a></li>
         <!-- /list:tools -->
       </ul>
     </div>
   </section>
 
-  <section class="studio" id="studio" aria-labelledby="studio-h">
-    <div class="studio-side">
-      <h2 id="studio-h">We build the intelligence inside design</h2>
-      <div class="swatch" id="swatch" aria-hidden="true"></div>
-    </div>
-    <ul class="services" id="services">
-      <li data-img="harbour-tower/02"><h3>AI integration into architecture design</h3><p>We find where AI saves time in a practice’s design process, then build it in.</p></li>
-      <li data-img="harbour-tower/03"><h3>Custom AI apps for design, modelling, BIM and visualisation</h3><p>Tools made for one task, running inside the software you already use.</p></li>
-      <li data-img="diagrid-tower/03"><h3>AI integration into architecture software</h3><p>Native bridges into Revit, Rhino, Grasshopper, AutoCAD, SketchUp and Navisworks.</p></li>
-      <li data-img="harbour-tower/05"><h3>AI for architecture design</h3><p>Concepts, massing and images developed with AI from the first sketch.</p></li>
-      <li data-img="lake-pavilion/01"><h3>Generative design</h3><p>Massing and facade options generated from rules, then measured and compared.</p></li>
-      <li data-img="workplace-london/01"><h3>Interior design</h3><p>Interiors from layout to final image: plans, elevations, materials and light.</p></li>
-      <li data-img="marina-island/01"><h3>Urban design</h3><p>Masterplans and streetscapes, tested at city scale.</p></li>
-      <li data-img="miraj-sanctuary/01"><h3>Architecture creative direction</h3><p>Renders, films and launch imagery for architecture.</p></li>
-    </ul>
-  </section>
-
   <section class="training" id="training" aria-labelledby="training-h">
-    <div class="training-copy">
-      <h2 id="training-h">MasterClass</h2>
-      <p class="lead">Training in AI workflows for architects and interior designers, from SketchUp model to finished render.</p>
-      <p class="taught">Google AI Studio, Claude, Nano Banana, Midjourney, D5 Render, Magnific, Ideogram.</p>
-      <p class="acts"><a class="btn" data-mail="MasterClass" href="mailto:info@zarcai.tech?subject=MasterClass">Ask about a MasterClass</a></p>
-    </div>
-    <figure class="training-pics">
-      <img src="media/work/lumina-petra/11-1280.webp" srcset="media/work/lumina-petra/11-640.webp 640w, media/work/lumina-petra/11-1280.webp 1280w" sizes="(min-width: 900px) 30vw, 60vw" width="5504" height="3072" alt="Material board: travertine, walnut, bronze and linen samples" loading="lazy">
-      <img src="media/work/lumina-petra/02-1280.webp" srcset="media/work/lumina-petra/02-640.webp 640w, media/work/lumina-petra/02-1280.webp 1280w, media/work/lumina-petra/02-2200.webp 2200w" sizes="(min-width: 900px) 46vw, 100vw" width="5504" height="3072" alt="The living room those samples became, with green velvet sofas and a stone fireplace" loading="lazy">
-    </figure>
+    <div><p class="label">07 · Training</p><h2 id="training-h">MasterClass</h2></div>
+    <p class="lead">Training in AI workflows for architects and interior designers, from SketchUp model to finished render.</p>
+    <a class="btn" href="mailto:info@zarcai.tech?subject=MasterClass">Ask about it <span aria-hidden="true">→</span></a>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-h">
     <div class="contact-copy">
+      <p class="label">08 · Contact</p>
       <h2 class="d1" id="contact-h">Start a project</h2>
       <p class="lead">Tell us what you are designing and which software you model in.</p>
-      <p class="acts"><a class="btn solid" data-mail="A project" href="mailto:info@zarcai.tech?subject=A%20project">info@zarcai.tech</a><button class="btn" type="button" id="copy">Copy address</button></p>
-      <p class="acts"><a class="text" href="https://www.instagram.com/zarc_ai_/" rel="noopener">Instagram @zarc_ai_ <span aria-hidden="true">↗</span></a></p>
+      <p class="acts"><a class="btn mail" href="mailto:info@zarcai.tech?subject=A%20project">info@zarcai.tech</a></p>
     </div>
     <div class="mark" id="mark" aria-hidden="true"></div>
+  </section>
+
+  <section class="insta" id="instagram" aria-labelledby="insta-h">
+    <h2 class="label" id="insta-h">09 · Instagram</h2>
+    <a class="data" href="https://www.instagram.com/zarc_ai_/" rel="noopener">@zarc_ai_ <span aria-hidden="true">↗</span></a>
+    <ul class="posts" id="posts">
+      <!-- list:posts -->
+      <li><a href="https://www.instagram.com/reel/DfxQRKMMfRF/" target="_blank" rel="noopener"><img src="media/ig/DfxQRKMMfRF.webp" alt="White pod standing on a salt flat, on Instagram" width="320" height="400" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/reel/Dfj7dfHhTKE/" target="_blank" rel="noopener"><img src="media/ig/Dfj7dfHhTKE.webp" alt="Bay towers, on Instagram" width="320" height="400" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/reel/DfIZ50PM9ce/" target="_blank" rel="noopener"><img src="media/ig/DfIZ50PM9ce.webp" alt="Nautilus, on Instagram" width="320" height="400" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/reel/DeU8JfSsKK6/" target="_blank" rel="noopener"><img src="media/ig/DeU8JfSsKK6.webp" alt="Penthouse in Dubai, on Instagram" width="320" height="400" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/reel/DdW0PyMsbXX/" target="_blank" rel="noopener"><img src="media/ig/DdW0PyMsbXX.webp" alt="Circle villa, on Instagram" width="320" height="400" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/reel/DdRHQWxBiEy/" target="_blank" rel="noopener"><img src="media/ig/DdRHQWxBiEy.webp" alt="Building on a cliff, on Instagram" width="320" height="400" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/p/Da8Tz19DBPR/" target="_blank" rel="noopener"><img src="media/ig/Da8Tz19DBPR.webp" alt="Pleated costume, on Instagram" width="320" height="400" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/reel/DaFVFzhMqvE/" target="_blank" rel="noopener"><img src="media/ig/DaFVFzhMqvE.webp" alt="Workplace in London, on Instagram" width="320" height="400" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/p/DYnJuS6DLfb/" target="_blank" rel="noopener"><img src="media/ig/DYnJuS6DLfb.webp" alt="Green marble restaurant, on Instagram" width="320" height="400" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/reel/DYe9bVms1IP/" target="_blank" rel="noopener"><img src="media/ig/DYe9bVms1IP.webp" alt="Miraj Sanctuary, on Instagram" width="320" height="400" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/reel/DYZcWCeMKWv/" target="_blank" rel="noopener"><img src="media/ig/DYZcWCeMKWv.webp" alt="Pool at Lumina Petra, on Instagram" width="320" height="400" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.instagram.com/reel/DXxCbIkM13A/" target="_blank" rel="noopener"><img src="media/ig/DXxCbIkM13A.webp" alt="Marina island, on Instagram" width="320" height="400" loading="lazy" decoding="async"></a></li>
+      <!-- /list:posts -->
+    </ul>
   </section>
 </main>
 
 <footer class="foot">
-  <img src="img/wordmark.svg" width="190" height="28" alt="ZARC AI" loading="lazy">
-  <nav aria-label="Footer"><a href="bridge/">Bridge install guide</a><a href="privacy/">Privacy</a><a href="licence/">Bridge licence</a></nav>
-  <p>The images and films on this site are concept work made with AI by ZARC AI. ZARC AI Bridge is an independent product, not made or endorsed by Anthropic, Autodesk, Robert McNeel &amp; Associates or Trimble. Their product names are their trademarks.</p>
-  <p>© 2026 ZARC AI</p>
+  <nav aria-label="Footer"><span>© 2026 ZARC AI</span><a href="bridge/">Bridge guide</a><a href="licence/">Licence</a><a href="privacy/">Privacy</a></nav>
+  <p>The images and cinematics here are concept work made with AI by ZARC AI. The Bridge sends nothing to us; what Claude reads from your model goes to Anthropic, under your own Claude account. ZARC AI Bridge is an independent product, not made or endorsed by Anthropic, Autodesk, Robert McNeel &amp; Associates or Trimble; their product names are their trademarks.</p>
 </footer>
 
 <dialog class="viewer" id="viewer" aria-labelledby="v-name">

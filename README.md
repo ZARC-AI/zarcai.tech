@@ -12,9 +12,9 @@ It opens http://localhost:8123/. Opening `index.html` by double-clicking does no
 
 ## Change it
 
-Almost everything the site shows is in [docs/js/data.js](docs/js/data.js): projects, films, the
-applications around the Bridge, and the tools. After any change there, run this too. It refreshes
-the copy of the lists that search engines read:
+Almost everything the site shows is in [docs/js/data.js](docs/js/data.js): projects, cinematics,
+Instagram posts, the applications around the Bridge, and the tools. After any change there, run this
+too. It refreshes the copy of the lists that search engines read:
 
 ```powershell
 .\tools\preview.ps1 -UpdateLists
@@ -33,7 +33,15 @@ Put the file in `docs/download`. Keep each file under 50 MB; GitHub refuses anyt
 **Add a project.** Put its images in `docs/media/work/<slug>/` as WebP, each in three widths:
 `01-640.webp`, `01-1280.webp`, `01-2200.webp` for landscape, `01-480.webp`, `01-960.webp`,
 `01-1600.webp` for portrait. Then add an entry to `PROJECTS`, with a description of every image.
-The first image is the one in the Work section.
+The first image is the one in the rows of projects. `place` is where the concept is set. Write it
+without accents: ZARC Datum has none.
+
+**Change the cinematics.** One clip per project: `docs/media/film/<name>.mp4` (H.264, no sound, 720 ×
+1280 or 1600 × 900, a few megabytes) with a first picture `<name>.webp`, and a line in `CINEMATICS`.
+
+**Add an Instagram post.** Save its cover as `docs/media/ig/<id>.webp`, 320 × 400, where `<id>` is the
+part of the post's address after `/reel/` or `/p/`. Add a line at the top of `POSTS` and take the last
+one out. The row does not update by itself.
 
 **Publish a new version of the Bridge.** Build the package in the Bridge repository, then:
 
@@ -74,12 +82,21 @@ count, and put its address in `BRIDGE.url` and the guide.
 
 ## How it is made
 
-- `docs/js/main.js` turns the scroll position into one state of the scene and `stage.js` draws it.
-  The point surveys are made in the browser from the renders themselves, by `scans.js` in a worker.
+- `docs/js/main.js` turns the scroll position into one state of the scene and `stage.js` draws it:
+  the lake pavilion in points, the same view as a drawing and as the render, then the bay towers as a
+  line model that becomes the render. `scans.js` gives the pictures their depth and turns them into
+  points, in a worker. `towers.js` is the line model, traced from the render.
+- `docs/media/mask` holds what is building and what is water in the lake picture, and the outline of
+  the towers. Change the pictures and these have to be drawn again.
+- `docs/js/lab.js` is the generator: every tower is eight numbers, and the figures beside them are
+  computed from the shapes.
+- `docs/media/still` has the pictures shown when nothing moves.
 - With reduced motion, without WebGL 2 or without JavaScript, the same content is a still page.
 - No cookies, no analytics, nothing loaded from other sites. The `Content-Security-Policy` in each
   page enforces that: no inline scripts and no `style` attributes in the HTML.
-- Type and colour follow the ZARC AI Brand Kit v2. Hanken Grotesk and IBM Plex Mono are under the SIL
+- Type and colour follow the ZARC AI Brand Kit v2: ZARC Datum for the name, headlines, labels and
+  buttons, Hanken Grotesk at 15 px for running text, IBM Plex Mono for data and contact details, and
+  its eight neutrals only. The logo files are the kit's own. Hanken Grotesk and IBM Plex Mono are under the SIL
   Open Font License, and carry its notice inside the files.
 
 © 2026 ZARC AI. All rights reserved. That this repository is public does not license its images,

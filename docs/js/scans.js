@@ -1,12 +1,13 @@
-// Scans: turns a render into a 3D point survey. Runs in a worker (see worker.js).
+// Pictures with depth: turns a render into a 3D relief and a cloud of points. Runs in a worker.
 //
-// Each scan has a "recipe": layers placed by hand over the image, in pixels of a 1280-wide
+// Each picture has a "recipe": layers placed by hand over the image, in pixels of a 1280-wide
 // reference, listed far to near, each with a depth rule. Ground and water follow true
 // one-point perspective: depth = k / (y - horizon). The recipe reaches beyond the image on
-// every side, so the survey is a landscape larger than the photograph it resolves into.
+// every side, so the points make a landscape larger than the picture they come from.
+// The towers bring their own depth instead (towers.js).
 //
-// Points are sampled from edges in the image plus survey contour lines.
-// Units: the subject of every scan stands about 10 units from the camera.
+// Units: the subject of every picture stands about 10 units from the camera.
+import { REF, depthAt as towerDepth } from './towers.js';
 
 export const REF_W = 1280, PIVOT = 10;
 export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -36,24 +37,8 @@ export const RECIPES = {
       { poly: [1034,436,1232,440,1232,460,1034,452], depth: () => 8.7, w: 0.7, edge: 1.2, line: 0, b: 0.75 }
     ]
   },
-  // Harbour tower: a high camera. The clay model is surveyed, so the water stays quiet.
-  tower: {
-    aspect: 5504 / 3072, tanV: 0.42, focus: [0.27, -0.08], horizon: 98, k: 4070, maxZ: 120, gain: 11, fine: 1, ridge: 1,
-    bounds: [-480, -60, 1760, 950], contour: [0.95, 0.075],
-    layers: [
-      { depth: () => 130, w: 0, edge: 0, line: 0, b: 0 },
-      { plane: 1, poly: [-480,101,1760,101,1760,950,-480,950], w: 0.13, edge: 1.6, line: 1.4, b: 1 },
-      { poly: [222,492,283,455,300,438,395,420,412,408,520,404,560,402,690,388,735,350,752,300,752,470,790,527,770,545,605,532,560,522,500,524,400,517,310,507], depth: (x, y) => 4070 / (y - 64), w: 0.42, edge: 2.8, line: 0, b: 0.85 },
-      { poly: [878,412,1142,446,1142,470,878,460], depth: () => 10.7, w: 0.5, edge: 1.4, line: 0, b: 0.8 },
-      { poly: [754,60,868,33,868,200,882,330,888,400,874,470,790,527,702,470,700,440,738,380,752,250], depth: (x, y) => { const r = 74 + ramp(y, 260, 470) * 26, q = clamp((x - 812) / r, -1, 1); return 10.3 - 1.25 * Math.sqrt(1 - q * q) - (470 - y) * 0.0016; }, w: 0.5, edge: 3.2, line: 0, b: 0.7 }
-    ]
-  },
-  // Lumina Petra: the site plan, a flat sheet.
-  plan: {
-    aspect: 1280 / 716, tanV: 0.37, focus: [-0.12, 0.05], horizon: -1e6, k: 1, maxZ: 10, gain: 5, flat: true,
-    bounds: [0, 0, 1280, 716], contour: [1, 0.1],
-    layers: [{ depth: () => PIVOT, w: 0.5, edge: 2, line: 0, b: 0.85 }]
-  }
+  // Bay towers: an upright image. The camera looks level, so its horizon sits above the middle.
+  bay: { aspect: REF.w / REF.h, tanV: REF.tanV, lift: REF.horizon / REF.h, focus: [0, 0], refW: REF.w, gain: 5, bounds: [0, 0, REF.w, REF.h], contour: [1, 0], at: towerDepth, back: 13 }
 };
 
 // Scanline fill of a polygon into a label map.
@@ -80,25 +65,24 @@ function luminance(img, w, h) {
   return l;
 }
 
-// One scan: a depth map over the photo (for its mesh) and `count` points over the full bounds.
+// One picture: a depth map (for its mesh) and `count` points over the full bounds.
 // `rank` is a permutation shared by every formation, so the top of one flows to the top of the next.
 export function buildScan(name, img, count, rank) {
-  const R = RECIPES[name], refH = REF_W / R.aspect, [x0, y0, x1, y1] = R.bounds, s = R.fine && count > 90000 ? 1 : 0.6;
-  const w = Math.round((x1 - x0) * s), h = Math.round((y1 - y0) * s), n = w * h;
-  const map = new Uint8Array(n); R.layers.forEach((L, i) => { if (L.poly) fill(L.poly, i, map, w, h, x0, y0, s); });
-  const iw = Math.round(REF_W * s), ih = Math.round(refH * s), lum = luminance(img, iw, ih), ix = Math.round(-x0 * s), iy = Math.round(-y0 * s);
+  const R = RECIPES[name], refW = R.refW || REF_W, refH = refW / R.aspect, [x0, y0, x1, y1] = R.bounds, s = R.at ? 0.8 : 0.6, lift = R.lift ?? 0.5;
+  const w = Math.round((x1 - x0) * s), h = Math.round((y1 - y0) * s), n = w * h, NONE = { w: 0, edge: 0, line: 0, b: 0 }, BUILT = { w: 1, edge: 2, line: 0, b: 0.9 };
+  const map = new Uint8Array(n); if (R.layers) R.layers.forEach((L, i) => { if (L.poly) fill(L.poly, i, map, w, h, x0, y0, s); });
+  const iw = Math.round(refW * s), ih = Math.round(refH * s), lum = luminance(img, iw, ih), ix = Math.round(-x0 * s), iy = Math.round(-y0 * s);
   const depthAt = (L, x, y) => (L.plane ? Math.min(R.maxZ, R.k / Math.max(1e-3, y - R.horizon)) : L.depth(x, y));
   const cdf = new Float32Array(n), bright = new Float32Array(n), zed = new Float32Array(n), [step, width] = R.contour; let sum = 0;
   for (let j = 0, i = 0; j < h; j++) {
     const y = (j + 0.5) / s + y0, pj = j - iy;
     for (let k = 0; k < w; k++, i++) {
-      const L = R.layers[map[i]], x = (k + 0.5) / s + x0, z = depthAt(L, x, y), pk = k - ix; zed[i] = z;
+      const x = (k + 0.5) / s + x0, built = R.at ? R.at(x, y) : 0, L = R.at ? (built ? BUILT : NONE) : R.layers[map[i]], z = R.at ? built || R.back : depthAt(L, x, y), pk = k - ix; zed[i] = z;
       const inImg = pj >= 0 && pk >= 0 && pj < ih - 1 && pk < iw - 1;
       let e = 0;
       if (inImg && L.edge) {
         const q = pj * iw + pk, a = lum[q], r = lum[q + 1], d = lum[q + iw];
-        if (R.ridge && pj > 1 && pk > 1) e = Math.min(1, Math.max(0, a - (lum[q - 2] + lum[Math.min(q + 2, lum.length - 1)] + lum[q - iw * 2] + lum[Math.min(q + iw * 2, lum.length - 1)]) * 0.25) * R.gain); // bright ribs
-        else e = Math.min(1, (Math.abs(a - r) + Math.abs(a - d)) * R.gain);
+        e = Math.min(1, (Math.abs(a - r) + Math.abs(a - d)) * R.gain);
         e *= e * 0.4 + 0.6;
       }
       let c = 0;
@@ -115,13 +99,13 @@ export function buildScan(name, img, count, rank) {
   for (let r = 0, c = 0; r < count; r++) { const t = (r + Math.random()) / count * sum; while (c < n - 1 && cdf[c] < t) c++; cells[r] = c; }
   const T = 2 * R.tanV;
   for (let i = 0; i < count; i++) {
-    const cell = cells[rank[i]], k = cell % w, j = (cell / w) | 0, u = ((k + Math.random()) / s + x0) / REF_W, v = ((j + Math.random()) / s + y0) / refH, z = zed[cell];
-    pos[i * 4] = (u - 0.5) * T * R.aspect * z; pos[i * 4 + 1] = (0.5 - v) * T * z; pos[i * 4 + 2] = -z; pos[i * 4 + 3] = bright[cell];
+    const cell = cells[rank[i]], k = cell % w, j = (cell / w) | 0, u = ((k + Math.random()) / s + x0) / refW, v = ((j + Math.random()) / s + y0) / refH, z = zed[cell];
+    pos[i * 4] = (u - 0.5) * T * R.aspect * z; pos[i * 4 + 1] = (lift - v) * T * z; pos[i * 4 + 2] = -z; pos[i * 4 + 3] = bright[cell];
     uv[i * 2] = u; uv[i * 2 + 1] = v;
   }
   // depth over the photo only, with a light blur so its mesh has no torn edges
   const dw = 320, dh = Math.round(dw / R.aspect), raw = new Float32Array(dw * dh), depth = new Float32Array(dw * dh);
-  for (let j = 0, i = 0; j < dh; j++) for (let k = 0; k < dw; k++, i++) { const a = Math.min(h - 1, Math.round(((j + 0.5) / dh * refH - y0) * s)), b = Math.min(w - 1, Math.round(((k + 0.5) / dw * REF_W - x0) * s)); raw[i] = zed[a * w + b]; }
+  for (let j = 0, i = 0; j < dh; j++) for (let k = 0; k < dw; k++, i++) { const a = Math.min(h - 1, Math.round(((j + 0.5) / dh * refH - y0) * s)), b = Math.min(w - 1, Math.round(((k + 0.5) / dw * refW - x0) * s)); raw[i] = zed[a * w + b]; }
   for (let j = 0, i = 0; j < dh; j++) for (let k = 0; k < dw; k++, i++) { let t = 0, c = 0; for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) { const a = j + y, b = k + x; if (a >= 0 && b >= 0 && a < dh && b < dw) { t += raw[a * dw + b]; c++; } } depth[i] = t / c; }
   return { pos, uv, depth, dw, dh };
 }

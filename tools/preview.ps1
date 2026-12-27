@@ -92,7 +92,7 @@ function Update-Lists([string]$Dom) {
                 param($m) $in = $m.Groups[1].Value
                 (@("$in<!-- list:$($list.Name) -->") + ($lines | ForEach-Object { "$in$_" }) + "$in<!-- /list:$($list.Name) -->") -join "`n"
             }, 1)
-        "  $($list.Name): $(@($lines | Where-Object { $_ -like '<li*' }).Count)"
+        "  $($list.Name): $([regex]::Matches(($lines -join ''), '<li').Count)"
     }
     [IO.File]::WriteAllText($index, $html, (New-Object Text.UTF8Encoding($false)))
 }
@@ -123,7 +123,9 @@ try {
         if ($browser -and (Get-Date) -gt $end) { $browser.Kill(); throw 'The browser did not answer in time.' }
     }
     'Lists in index.html:'
-    Update-Lists ([IO.File]::ReadAllText("$work\dom.html"))
+    $dom = $null # the browser may hold its output for a moment after it has closed
+    for ($i = 0; $null -eq $dom; $i++) { try { $dom = [IO.File]::ReadAllText("$work\dom.html") } catch [IO.IOException] { if ($i -ge 25) { throw }; Start-Sleep -Milliseconds 200 } }
+    Update-Lists $dom
 }
 finally {
     $listener.Close()

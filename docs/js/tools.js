@@ -40,7 +40,7 @@ export function initTools() {
 
   const mb = `${Math.round(BRIDGE.bytes / 1e6)} MB`;
   const version = `Version ${BRIDGE.version}, ${mb}.`; for (const n of $$('[data-version]')) if (n.textContent !== version) n.textContent = version;
-  for (const n of $$('[data-download]')) { n.href = BRIDGE.url; n.addEventListener('click', () => $('#get-note').replaceChildren('Your download has started. Next, the ', el('a', { class: 'text', href: 'bridge/#install' }, 'four install steps'), '.')); }
+  for (const n of $$('[data-download]')) { n.href = BRIDGE.url; n.addEventListener('click', () => $('#get-note').replaceChildren('Your download has started. Next, the ', el('a', { class: 'text', href: '#setup' }, 'set-up'), '.')); }
   for (const n of $$('[data-sha]')) n.textContent = BRIDGE.sha256;
   $('#tool-list').replaceChildren(...TOOLS.map(tool));
   pick(0); return { tick, resize() { size = []; } };

@@ -394,8 +394,31 @@ html:not(.js) .ask li{display:grid;grid-template-columns:minmax(0,14em) 1fr;gap:
 .guide details[open] summary::after{background-size:100% 1px,1px 0}
 .guide details>div{padding:0 0 32px}
 .guide h3:first-child{margin-top:8px}
-/* privacy and licence: small print */
-.page.small{font-size:.875rem;line-height:1.6;color:var(--aggregate);max-width:680px}
+/* feedback */
+.form{display:grid;gap:32px;margin-top:48px;color:var(--plaster)}
+.form>.btn{justify-self:start;min-width:200px;justify-content:center}
+.form label,.form legend{font-weight:500;line-height:1.4}
+.form>label,.two>label{display:grid;gap:10px;align-content:end}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(20px,3vw,32px)}
+.form :is(input:not([type="checkbox"],[type="radio"]),select,textarea){width:100%;min-height:50px;margin:0;padding:12px 14px;border:1px solid var(--concrete);border-radius:0;background-color:var(--graphite);color:var(--plaster);font:400 1rem/1.5 var(--body);appearance:none;color-scheme:dark}
+.form :is(input,select,textarea):focus{outline:2px solid var(--plaster);outline-offset:0;border-color:transparent}
+.form textarea{resize:vertical;min-height:140px}
+.form select{padding-right:44px;background-image:linear-gradient(45deg,transparent 50%,var(--aggregate) 50%),linear-gradient(-45deg,transparent 50%,var(--aggregate) 50%);background-size:7px 7px;background-position:right 22px center,right 15px center;background-repeat:no-repeat;cursor:pointer}
+.form fieldset{margin:0;padding:0;border:0;min-width:0}
+.form legend{padding:0;margin-bottom:12px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks label{position:relative;display:block;cursor:pointer}
+.picks input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.picks label span{display:grid;place-items:center;min-height:46px;min-width:46px;padding:10px 18px;border:1px solid var(--concrete);color:var(--gypsum);font-weight:400;transition:background-color .18s,color .18s,border-color .18s}
+.picks label:hover span{border-color:var(--plaster);color:var(--plaster)}
+.picks input:checked+span{background:var(--plaster);border-color:var(--plaster);color:var(--void)}
+.picks input:focus-visible+span{outline:2px solid var(--plaster);outline-offset:3px}
+.scale{align-items:center}
+.scale>span{color:var(--aggregate);padding-right:8px}
+.scale>span:last-child{padding:0 0 0 8px}
+@media (max-width:600px){.two{grid-template-columns:1fr}.form>.btn{width:100%}.scale{display:grid;grid-template-columns:repeat(5,1fr)}.scale>span,.scale>span:last-child{order:1;grid-column:1/3;padding:0}.scale>span:last-child{grid-column:4/6;text-align:right}}
+@media (forced-colors:active){.picks input:checked+span{outline:3px solid}}
+/* privacy and licence: small print */.page.small{font-size:.875rem;line-height:1.6;color:var(--aggregate);max-width:680px}
 .page.small h1{font-size:1.75rem;margin-bottom:20px}
 .page.small h2{font-size:1rem;margin:32px 0 6px;color:var(--gypsum)}
 .page.small h3{font-size:.875rem;margin:20px 0 4px}

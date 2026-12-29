@@ -95,7 +95,7 @@ export const APPS = [
 // The Bridge download. tools/set-bridge.ps1 fills these in from the package.
 export const BRIDGE = {
   version: '0.1.0', bytes: 46578033,
-  url: 'download/ZARC-AI-Bridge-0.1.0.mcpb',
+  url: 'https://github.com/ZARC-AI/bridge/releases/download/v0.1.0/ZARC-AI-Bridge-0.1.0.mcpb',
   sha256: '7bddc114dcdfbd781326b83f75f9feff2d065074e23c78eb8ae04a7409db0c59'
 };
 

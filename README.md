@@ -43,15 +43,26 @@ without accents: ZARC Datum has none.
 part of the post's address after `/reel/` or `/p/`. Add a line at the top of `POSTS` and take the last
 one out. The row does not update by itself.
 
-**Publish a new version of the Bridge.** Build the package in the Bridge repository, then:
+**Publish a new version of the Bridge.** Build the package in the Bridge repository. Publish it on
+GitHub first, from the folder of [ZARC-AI/bridge](https://github.com/ZARC-AI/bridge), which is expected
+beside this one: add the version to its `CHANGELOG.md`, commit, push, and run its
+`tools\new-release.ps1`. Then, here:
 
 ```powershell
 .\tools\set-bridge.ps1 -Package C:\path\to\dist\ZARC-AI-Bridge-One-0.3.0.mcpb
 ```
 
-It copies the file in, and takes the version, size, SHA-256 and licence agreement from the package,
-so the pages always match it. The words of the guide and the privacy page are in
+It links the site to the release, because GitHub counts the downloads of a release and this site
+cannot count its own. The version, size, SHA-256 and licence agreement come from the package, so the
+pages always match it. The history of versions and the download record are on GitHub only: the site
+does not mention them. The words of the guide and the privacy page are in
 `docs/bridge/index.html` and `docs/privacy/index.html`.
+
+**Feedback.** The form in `docs/feedback/index.html` sends its answers to a Google Form in the ZARC AI
+Google account, which puts them, with the date and time, into the Google Sheet "ZARC AI Bridge record".
+Nothing of Google is loaded until someone presses Send. Each field is named after the number of its
+question in the Google Form, and each choice has the words of the Google Form exactly. So change a
+question or a choice in both places, or Google will not take the answer.
 
 **Change the email address.** It is `EMAIL` in `data.js`, and is written out in `docs/index.html`,
 `docs/bridge/index.html` and `docs/privacy/index.html`. Then run `set-bridge.ps1` again with the
@@ -76,9 +87,8 @@ These records at the domain's DNS panel point zarcai.tech at GitHub:
 | AAAA | @ | 2606:50c0:8003::153 |
 | CNAME | www | zarc-ai.github.io |
 
-GitHub asks that a Pages site stays under 1 GB and about 100 GB of traffic a month. That is roughly
-2,000 Bridge downloads. If it gets busier, move the package to a GitHub Release, which does not
-count, and put its address in `BRIDGE.url` and the guide.
+GitHub asks that a Pages site stays under 1 GB and about 100 GB of traffic a month. The Bridge does not
+count towards that, because it is downloaded from its release.
 
 ## How it is made
 

@@ -42,12 +42,12 @@
       <p class="lead">Connects Claude to Revit, Rhino, Grasshopper, AutoCAD, SketchUp and Navisworks on your PC. One file installs it for all of them. Free, no licence key.</p>
       <div class="sheet">
         <dl>
-          <dt>Version</dt><dd data-bridge="version">0.2.0</dd>
-          <dt>File</dt><dd data-bridge="file">ZARC-AI-Bridge-0.2.0.mcpb</dd>
+          <dt>Version</dt><dd data-bridge="version">0.1.0</dd>
+          <dt>File</dt><dd data-bridge="file">ZARC-AI-Bridge-0.1.0.mcpb</dd>
           <dt>Size</dt><dd data-bridge="size">46.6 MB</dd>
-          <dt>SHA-256</dt><dd data-bridge="sha">93c616e783304070675678df72785d2fbaa1b73c9c0a72d2d505b719deaefb86</dd>
+          <dt>SHA-256</dt><dd data-bridge="sha">7bddc114dcdfbd781326b83f75f9feff2d065074e23c78eb8ae04a7409db0c59</dd>
         </dl>
-        <a class="btn solid" data-bridge="url" href="../download/ZARC-AI-Bridge-0.2.0.mcpb" download>Download for Windows</a>
+        <a class="btn solid" data-bridge="url" href="../download/ZARC-AI-Bridge-0.1.0.mcpb" download>Download for Windows</a>
       </div>
       <p class="fine">By installing it you accept the <a href="../licence/">licence agreement</a>. <span class="only-coarse">It runs on Windows, so open this page on your PC.</span></p>
     </div>
@@ -92,7 +92,7 @@
         </tbody>
       </table>
       <p>To check your copy, compare its SHA-256 with the one at the top of this page:</p>
-      <pre><code data-bridge="hash-command">Get-FileHash "$HOME\Downloads\ZARC-AI-Bridge-0.2.0.mcpb"</code></pre>
+      <pre><code data-bridge="hash-command">Get-FileHash "$HOME\Downloads\ZARC-AI-Bridge-0.1.0.mcpb"</code></pre>
     </div></details>
 
     <details><summary>Before it changes a model</summary><div id="safe">
@@ -121,7 +121,7 @@
       <p>The file is a zip archive with the server inside. Unpack it into a folder you will keep, then register the server. In PowerShell:</p>
       <pre><code data-bridge="code-commands">$folder = "$env:LOCALAPPDATA\Programs\ZARC AI Bridge"
 New-Item -ItemType Directory -Force $folder
-tar -xf "$HOME\Downloads\ZARC-AI-Bridge-0.2.0.mcpb" -C $folder
+tar -xf "$HOME\Downloads\ZARC-AI-Bridge-0.1.0.mcpb" -C $folder
 claude mcp add --scope user zarc-ai-bridge "$folder\server\zarc-ai-bridge-one.exe"</code></pre>
       <p>Restart Claude Code, then your design application.</p>
     </div></details>
